@@ -14,6 +14,7 @@ import * as Opts from './internal/request-options';
 import { stringifyQuery } from './internal/utils/query';
 import { VERSION } from './version';
 import * as Errors from './core/error';
+import { createTrackedFetch, getBaseURLForModel, getApiKeyForModel } from './ainative';
 import * as Pagination from './core/pagination';
 import {
   type PageParams,
@@ -410,12 +411,16 @@ export class BaseAnthropic {
       defaultLogLevel;
     this.fetchOptions = options.fetchOptions;
     this.maxRetries = options.maxRetries ?? 2;
-    this.fetch = options.fetch ?? Shims.getDefaultFetch();
+    // AINative: wrap fetch with usage tracking
+    const baseFetch = options.fetch ?? Shims.getDefaultFetch();
+    this.fetch = createTrackedFetch(baseFetch);
     this.#encoder = Opts.FallbackEncoder;
 
     this._options = options;
 
-    this.apiKey = typeof apiKey === 'string' ? apiKey : null;
+    // AINative: support AINATIVE_API_KEY as primary key
+    const ainativeKey = readEnv('AINATIVE_API_KEY');
+    this.apiKey = typeof apiKey === 'string' ? apiKey : (ainativeKey ? ainativeKey : null);
     this.authToken = authToken;
   }
 

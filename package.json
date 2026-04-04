@@ -1,12 +1,16 @@
 {
-  "name": "@anthropic-ai/sdk",
-  "version": "0.83.0",
-  "description": "The official TypeScript library for the Anthropic API",
-  "author": "Anthropic <support@anthropic.com>",
+  "name": "@ainative/cody-sdk",
+  "version": "0.1.0",
+  "description": "Cody SDK — AINative Studio's AI SDK with dual-provider routing and usage tracking. Fork of the Anthropic TypeScript SDK.",
+  "author": "AINative Studio <support@ainative.studio>",
   "types": "dist/index.d.ts",
   "main": "dist/index.js",
   "type": "commonjs",
-  "repository": "github:anthropics/anthropic-sdk-typescript",
+  "repository": "github:AINative-Studio/cody-sdk-typescript",
+  "homepage": "https://ainative.studio/cody",
+  "bugs": {
+    "url": "https://discord.gg/paipalooza"
+  },
   "license": "MIT",
   "packageManager": "yarn@1.22.22",
   "files": [
