@@ -8,7 +8,6 @@ export {
   isClaudeModel,
   getBaseURLForModel,
   getApiKeyForModel,
-  trackUsage,
   createTrackedFetch,
 } from './ainative';
 
