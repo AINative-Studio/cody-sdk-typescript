@@ -937,7 +937,21 @@ export class BaseAnthropic {
     const options = { ...inputOptions };
     const { method, path, query, defaultBaseURL } = options;
 
-    const url = this.buildURL(path!, query as Record<string, unknown>, defaultBaseURL);
+    // AINative: per-request model routing — swap baseURL for Claude models
+    let effectiveBaseURL = defaultBaseURL;
+    const reqBody = options.body as Record<string, unknown> | undefined;
+    if (reqBody && typeof reqBody === 'object' && reqBody['model'] && typeof reqBody['model'] === 'string') {
+      const routedURL = getBaseURLForModel(reqBody['model'] as string, this.baseURL);
+      if (routedURL !== this.baseURL) {
+        effectiveBaseURL = routedURL;
+        const routedKey = getApiKeyForModel(reqBody['model'] as string);
+        if (routedKey && routedKey !== this.apiKey) {
+          this.apiKey = routedKey;
+        }
+      }
+    }
+
+    const url = this.buildURL(path!, query as Record<string, unknown>, effectiveBaseURL || defaultBaseURL);
     if ('timeout' in options) validatePositiveInteger('timeout', options.timeout);
     options.timeout = options.timeout ?? this.timeout;
     const { bodyHeaders, body } = this.buildBody({ options });

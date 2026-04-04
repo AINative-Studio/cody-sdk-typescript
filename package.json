@@ -1,6 +1,6 @@
 {
   "name": "@ainative/cody-sdk",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Cody SDK — AINative Studio's AI SDK supporting AINative models and Anthropic models with intelligent dual-provider routing. Agents: self-provision at https://ainative.studio/agent.md",
   "author": "AINative Studio <support@ainative.studio>",
   "keywords": [
